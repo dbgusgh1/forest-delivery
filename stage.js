@@ -180,7 +180,7 @@ export class Stage {
       void main(){ vec2 q=v-.5; vec3 c=texture2D(t,v).rgb; float z=Z(v);
         #ifdef DOF
         float cc=coc(z)*dof; vec3 s=c; float w=1.; float a0=h(v*917.)*6.28;
-        for(int i=0;i<18;i++){ float f=float(i)+.5, r=sqrt(f/18.), a=f*2.39996+a0*.12; vec2 o=vec2(cos(a),sin(a))*r*px*11.; vec2 u=v+o*max(cc,.0); float zc=coc(Z(u))*dof; float k=(zc>=r*.55*cc||Z(u)>=z-.6)?1.:.08; vec3 x=texture2D(t,u).rgb; k*=1.+min(max(x.r,max(x.g,x.b)),3.)*.5; s+=x*k; w+=k; } c=mix(c,s/w,smoothstep(0.,.12,cc));
+        for(int i=0;i<TAPS;i++){ float f=float(i)+.5, r=sqrt(f/float(TAPS)), a=f*2.39996+a0*.12; vec2 o=vec2(cos(a),sin(a))*r*px*11.; vec2 u=v+o*max(cc,.0); float zc=coc(Z(u))*dof; float k=(zc>=r*.55*cc||Z(u)>=z-.6)?1.:.08; vec3 x=texture2D(t,u).rgb; k*=1.+min(max(x.r,max(x.g,x.b)),3.)*.5; s+=x*k; w+=k; } c=mix(c,s/w,smoothstep(0.,.12,cc));
         if(mb>.01){ vec3 m=c; float e=dot(q,q)*mb; float j=h(v*517.); for(int i=0;i<9;i++) m+=texture2D(t,v-q*e*(float(i)+j)*.06).rgb; c=mix(c,m/10.,smoothstep(.06,.2,dot(q,q))); }
         #endif
         c+=texture2D(bl,v).rgb*.55; c*=expo*(1.-dot(q,q)*.62); c=aces(c*.92); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.16); c=mix(c*vec3(.97,1.,1.03),c*tint,smoothstep(.15,.8,l)); c=mix(c,vec3(1.),flash);
@@ -188,7 +188,7 @@ export class Stage {
     this.qs = new THREE.Scene(); this.qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.qm = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.mF); this.qm.frustumCulled = false; this.qs.add(this.qm);
   }
   resize() {
-    const w = innerWidth, h = innerHeight, pr = Math.min([.6, .85, 1][this.q], [.6, .85, 1.25][this.q] * 1920 / Math.max(w, 640)); this.r.setPixelRatio(pr); this.r.setSize(w, h, false); const W = Math.max(2, w * pr | 0), H = Math.max(2, h * pr | 0); this.rt.samples = this.q === 0 ? 0 : 4; this.rt.setSize(W, H); for (const b of [this.b1, this.b2, this.b3]) b.setSize(W >> 2, H >> 2); this.mF.uniforms.px.value.set(1080 / 1920 / H * H / 1080, 1 / 1080); this.mB.uniforms.px.value.set(1 / W, 1 / H); this.pmat.uniforms.h.value = H * 1.2; this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.mF.defines = this.q > 0 ? { DOF: 1 } : {}; this.mF.needsUpdate = true; const sm = [1024, 2048, 2048][this.q]; if (this.sun.shadow.mapSize.x !== sm) { this.sun.shadow.mapSize.set(sm, sm); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; }
+    const w = innerWidth, h = innerHeight, pr = Math.min([.7, .72, 1][this.q], [.7, .72, 1.25][this.q] * 1920 / Math.max(w, 640)); this.r.setPixelRatio(pr); this.r.setSize(w, h, false); const W = Math.max(2, w * pr | 0), H = Math.max(2, h * pr | 0); const sp = [0, 2, 4][this.q]; if (this.rt.samples !== sp) { this.rt.dispose(); this.rt.samples = sp; } this.rt.setSize(W, H); for (const b of [this.b1, this.b2, this.b3]) b.setSize(W >> 2, H >> 2); this.mF.uniforms.px.value.set(1080 / 1920 / H * H / 1080, 1 / 1080); this.mB.uniforms.px.value.set(1 / W, 1 / H); this.pmat.uniforms.h.value = H * 1.2; this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.mF.defines = this.q > 0 ? { DOF: 1, TAPS: this.q > 1 ? 18 : 9 } : {}; this.mF.needsUpdate = true; const sm = [1024, 2048, 2048][this.q]; if (this.sun.shadow.mapSize.x !== sm) { this.sun.shadow.mapSize.set(sm, sm); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; }
   }
   /** st: 팀마다 { pos, v, lane, spring, box, tilt, jumpS, forkS, open, closed, plan, fin, order } */
   update(dt, st, mode = 'race') {
@@ -213,7 +213,7 @@ export class Stage {
       this.props(t, s, vis, dt); lo = Math.min(lo, t.vs); hi = Math.max(hi, t.vs);
     });
     for (let i = this.free.length - 1; i >= 0; i--) { const f = this.free[i]; f.t += dt; f.vy -= 16 * dt; const p = f.o.position; p.x += f.vx * dt; p.y += f.vy * dt; p.z += f.vz * dt; const g = ground(p.x - cx(-p.z), -p.z, N); if (p.y < g && f.vy < 0) { p.y = g; f.vy *= -.42; f.vx *= .6; f.vz *= .55; f.wx *= .5; f.wz *= .5; } f.o.rotateX(f.wx * dt); f.o.rotateZ(f.wz * dt); if (f.t > 5) { this.scene.remove(f.o); this.free.splice(i, 1); } }
-    this.camera(dt, lo, hi, airMax, mode); this.parts(dt); this.forest.update(this.time, this.camS); const s = this.camS;
+    this.camera(dt, lo, hi, airMax, mode); this.parts(dt); this.forest.update(this.time, this.camS, mode === 'lobby'); const s = this.camS;
     this.sun.target.position.set(cx(s + 14), hy(s + 14), -s - 14); this.sun.position.copy(this.sun.target.position).add(sunOff); this.sky.position.copy(this.cam.position);
     for (const r of this.rays) { const u = r.userData; if (u.s < s + 8) u.s += 92; if (u.s > s + 101) u.s = s + 20 + Math.random() * 70; r.position.set(u.x + cx(u.s), hy(u.s) + 15, -u.s); r.material.opacity = this.th.ray * (.65 + .35 * Math.sin(this.time * .4 + u.x)) * clamp((u.s - s - 8) / 14); }
     this.goal.visible = s > this.len - 130; this.fin.visible = this.goal.visible && mode === 'race';
@@ -246,10 +246,12 @@ export class Stage {
     A.position.needsUpdate = A.col.needsUpdate = A.size.needsUpdate = true;
   }
   render() {
-    const R = this.r, q = (m, t) => { this.qm.material = m; R.setRenderTarget(t); R.render(this.qs, this.qc); }; R.info.reset(); this.fr = (this.fr | 0) + 1; R.shadowMap.autoUpdate = this.q > 0 || this.fr % 3 === 0; R.setRenderTarget(this.rt); R.render(this.scene, this.cam); this.calls = R.info.render.calls; this.tris = R.info.render.triangles;
+    const R = this.r, q = (m, t) => { this.qm.material = m; R.setRenderTarget(t); R.render(this.qs, this.qc); }; R.info.reset(); this.fr = (this.fr | 0) + 1; R.shadowMap.autoUpdate = this.q > 1 || this.fr % (3 - this.q) === 0; R.setRenderTarget(this.rt); R.render(this.scene, this.cam); this.calls = R.info.render.calls; this.tris = R.info.render.triangles;
     this.mB.uniforms.t.value = this.rt.texture; q(this.mB, this.b1); const g = this.mG.uniforms, w = this.b1.width, h = this.b1.height; g.t.value = this.b1.texture; g.d.value.set(1.8 / w, 0); q(this.mG, this.b2); g.t.value = this.b2.texture; g.d.value.set(0, 1.8 / h); q(this.mG, this.b3);
     const u = this.mF.uniforms; u.t.value = this.rt.texture; u.dp.value = this.rt.depthTexture; u.bl.value = this.b3.texture; u.expo.value = this.th.expo; u.time.value = this.time % 10; q(this.mF, null);
   }
+  /** 한 장을 실제로 그리는 데 걸리는 시간(ms) */
+  cost() { const g = this.r.getContext(), p = new Uint8Array(4), f = () => g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, p); f(); const t = performance.now(); for (let i = 0; i < 2; i++) { this.render(); f(); } return (performance.now() - t) / 2; }
   /** 트럭 머리 위 점을 화면 좌표로 */
   label(i, out) { const t = this.trucks[i]; tmp.copy(t.root.position); tmp.y += 3.9; tmp.project(this.cam); out.x = (tmp.x * .5 + .5) * innerWidth; out.y = (-tmp.y * .5 + .5) * innerHeight; return out; }
 }

@@ -111,7 +111,7 @@ export class Forest {
     this.geo = { grass: grassGeo(), fern: fernGeo(), mush: mushGeo(), mush2: mushGeo('#c98a4c'), rock: rockGeo(1), rock2: rockGeo(2), trunk: trunkGeo(), pebble: pebbleGeo(), leaf: leafGeo(), flower: flowerGeo() };
   }
   build(n, len, density) {
-    this.clear(); this.n = n; const k0 = -1, k1 = Math.ceil((len + 100) / CHUNK);
+    this.clear(); this.n = n; const k0 = -3, k1 = Math.ceil((len + 100) / CHUNK);
     for (let k = k0; k < k1; k++) this.chunks.push(this.chunk(k, n, density));
   }
   clear() { for (const c of this.chunks) { this.root.remove(c); c.traverse((o) => { if (o.isInstancedMesh) o.dispose(); else if (o.userData.own) o.geometry.dispose(); }); } this.chunks = []; }
@@ -145,5 +145,5 @@ export class Forest {
   }
   /** 풀·돌 수를 바로 줄인다 (k: 0~1) */
   thin(k, far) { this.far = far; for (const c of this.chunks) for (const m of c.children) if (m.isInstancedMesh && m.userData.full > 20) m.count = Math.ceil(m.userData.full * k); }
-  update(t, s) { this.wind.value = t; for (const c of this.chunks) c.visible = c.userData.s > s - 22 && c.userData.s < s + (this.far || 135); }
+  update(t, s, back) { this.wind.value = t; const f = this.far || 135; for (const c of this.chunks) { const d = (c.userData.s - s) * (back ? -1 : 1); c.visible = d > -22 && d < f; } }
 }
