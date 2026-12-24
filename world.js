@@ -1,7 +1,7 @@
 // 숲 만들기: 땅, 나무, 고사리, 버섯, 이끼, 돌. 모두 코드로 만든 것이라 내려받는 그림이 없습니다.
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng } from './rules.js';
+import { rng } from './rules.js?v=2';
 
 export const TRACK = 4.6, LANE = 1.4, CHUNK = 40;
 const hash = (x, y) => { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };

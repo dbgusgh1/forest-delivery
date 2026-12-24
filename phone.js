@@ -1,6 +1,6 @@
 // 학생 폰: 버튼만 있습니다. 박자와 점프는 여기서 바로 판정해 통신이 늦어도 억울하지 않게 합니다.
-import { CONFIG as C, LANES, KINDS } from './rules.js';
-import { open } from './net.js';
+import { CONFIG as C, LANES, KINDS } from './rules.js?v=2';
+import { open } from './net.js?v=2';
 const $ = (i) => document.getElementById(i), mem = (() => { try { sessionStorage.setItem('_', 1); return sessionStorage; } catch { const o = {}; return { getItem: (k) => o[k] ?? null, setItem: (k, v) => (o[k] = v) }; } })();
 let pid = mem.getItem('fp'); if (!pid) mem.setItem('fp', (pid = 'p' + Math.random().toString(36).slice(2, 10)));
 let net = null, S = null, got = 0, me = null, T = null, scr = '', beatN = -1, fb = null, holdId = -1, holdAt = 0, holdSide = 0, jumpId = -1, voted = null;

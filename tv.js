@@ -1,8 +1,8 @@
 // TV 화면: 게임 진행, 점수판, 교사 버튼. 판정과 점수는 여기(rules.js) 한 곳에서만 계산합니다.
-import { CONFIG, newRace, step, input, scores, ranking, votes, cluesFor, roleOf, makeBot, botStep, KINDS } from './rules.js';
-import { Stage, TEAMS, THEMES } from './stage.js';
-import { open } from './net.js';
-import { Sound } from './sound.js';
+import { CONFIG, newRace, step, input, scores, ranking, votes, cluesFor, roleOf, makeBot, botStep, KINDS } from './rules.js?v=2';
+import { Stage, TEAMS, THEMES } from './stage.js?v=2';
+import { open } from './net.js?v=2';
+import { Sound } from './sound.js?v=2';
 const $ = (i) => document.getElementById(i), Q = new URLSearchParams(location.search), snd = new Sound(), esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const BOX = '<svg viewBox="0 0 24 24"><path fill="#c98f55" d="M2 7l10-5 10 5v11l-10 5L2 18z"/><path fill="#e8bd83" d="M2 7l10-5 10 5-10 5z"/><path fill="#8c5a2c" d="M12 12v11l10-5V7z"/><path fill="#fff1cf" d="M6 5l10 5v4l2-1V9L8 4z"/></svg>', SAVE = 'forest-delivery-save';
 const C = { ...CONFIG }, G = { phase: 'lobby', room: String(100000 + Math.floor(Math.random() * 9e5)), teams: 4, races: 3, bots: 28, easy: 0, raceNo: 0, tot: [], help: [], rosters: [], people: {}, done: 0, race: null, paused: false, last: null };
@@ -100,7 +100,7 @@ $('start').onclick = () => { snd.start(); if (G.rosters.some((r) => !r.length)) 
 let sure = 0; $('reset').onclick = (e) => { if (Date.now() - sure > 3000) { sure = Date.now(); e.target.textContent = '한 번 더 누르면 처음으로'; setTimeout(() => (e.target.textContent = '처음부터'), 3000); return; } lobby(); };
 $('mix').onclick = (e) => { const all = G.rosters.flat(); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; } G.rosters = G.rosters.map(() => []); all.forEach((p, i) => { G.rosters[i % G.teams].push(p); if (G.people[p]) G.people[p].team = i % G.teams; }); e.target.textContent = '섞었어요!'; e.target.disabled = true; publish(); };
 $('bQ').onclick = () => { G.q = 1; stage.setQuality((stage.q + 2) % 3); msA = 25; qText(); };
-$('bS').onclick = (e) => { snd.start(); snd.mute(snd.on); e.target.textContent = snd.on ? '소리 끄기' : '소리 켜기'; }; $('bP').onclick = () => { const p = $('phone'), f = p.querySelector('iframe'); p.hidden = !p.hidden; $('bP').textContent = p.hidden ? '폰 띄우기' : '폰 숨기기'; if (!f.src) f.src = `./phone.html#${G.room}`; };
+$('bS').onclick = (e) => { snd.start(); snd.mute(snd.on); e.target.textContent = snd.on ? '소리 끄기' : '소리 켜기'; }; $('bP').onclick = () => { const p = $('phone'), f = p.querySelector('iframe'); p.hidden = !p.hidden; $('bP').textContent = p.hidden ? '폰 띄우기' : '폰 숨기기'; if (!f.src) f.src = `./phone.html?v=2#${G.room}`; };
 addEventListener('resize', () => { stage?.resize(); if (G.phase === 'lobby') $('ctl').style.bottom = $('set').offsetHeight + 14 + 'px'; }); addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target === document.body && G.phase === 'race') { e.preventDefault(); pause(!G.paused); } });
 (async () => {
   try { const bar = (p, s) => { document.querySelector('#load i').style.setProperty('--p', p + '%'); $('lt').textContent = s; return new Promise((r) => setTimeout(r, 30)); }; await bar(12, '글씨를 준비하는 중이에요'); await Promise.race([document.fonts.load("40px Jua", '숲길1'), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
