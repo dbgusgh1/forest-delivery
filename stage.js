@@ -2,9 +2,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { Forest, makeTextures, ground, cx, cxd, hy, TRACK, LANE, mushGeo, rockGeo, halfRoad, noise } from './world.js?v=2';
+import { Forest, makeTextures, ground, cx, cxd, hy, TRACK, LANE, mushGeo, rockGeo, halfRoad, noise } from './world.js?v=3';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { CHARS } from './chars.js?v=2';
+import { CHARS } from './chars.js?v=3';
 
 export const TEAMS = [
   { name: '1팀', hex: '#d8342b', dark: '#8d1a15', char: 'c001', who: '덩크', mark: 'stripe' },

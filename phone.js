@@ -1,6 +1,6 @@
 // 학생 폰: 버튼만 있습니다. 박자와 점프는 여기서 바로 판정해 통신이 늦어도 억울하지 않게 합니다.
-import { CONFIG as C, LANES, KINDS } from './rules.js?v=2';
-import { open } from './net.js?v=2';
+import { CONFIG as C, LANES, KINDS } from './rules.js?v=3';
+import { open } from './net.js?v=3';
 const $ = (i) => document.getElementById(i), mem = (() => { try { sessionStorage.setItem('_', 1); return sessionStorage; } catch { const o = {}; return { getItem: (k) => o[k] ?? null, setItem: (k, v) => (o[k] = v) }; } })();
 let pid = mem.getItem('fp'); if (!pid) mem.setItem('fp', (pid = 'p' + Math.random().toString(36).slice(2, 10)));
 let net = null, S = null, got = 0, me = null, T = null, scr = '', beatN = -1, fb = null, holdId = -1, holdAt = 0, holdSide = 0, jumpId = -1, voted = null;
@@ -8,6 +8,7 @@ const AR = { l: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 3v5h7
 const TO = { guide: '길잡이로', spring: '태엽 담당으로', cargo: '짐 담당으로' };
 const now = () => (S ? S.t + (S.phase === 'race' ? (performance.now() - got) / 1000 : 0) : 0), send = (m) => net?.send({ pid, k: 'in', m }), buzz = (n) => navigator.vibrate?.(n), ease = () => 1 + (T?.help > 2 ? .3 : T?.help === 2 ? .15 : 0) + (S?.ease ? .35 : 0);
 $('rm').value = location.hash.slice(1).replace(/\D/g, '') || mem.getItem('fr') || ''; $('nk').value = mem.getItem('fn') || '';
+{ const b = document.querySelector('#in button'); b.disabled = false; b.textContent = '들어가기'; }
 $('in').onsubmit = (e) => { e.preventDefault(); const r = $('rm').value.trim(), n = $('nk').value.trim(); if (!/^\d{6}$/.test(r)) return ($('er').textContent = 'TV에 보이는 방 번호 6자리를 적어 주세요'); if (!n) return ($('er').textContent = '번호나 별명을 적어 주세요'); mem.setItem('fr', r); mem.setItem('fn', n); connect(r, n); $('er').textContent = 'TV를 찾는 중이에요'; clearTimeout(connect.t); connect.t = setTimeout(() => { if (!S) $('er').textContent = '방을 찾지 못했어요. 방 번호를 확인해 주세요'; }, 2500); navigator.wakeLock?.request('screen').catch(() => {}); };
 function connect(r, n) { net?.close(); net = open(r, 'phone', (m) => { if (!m.st) return; const first = !S; S = m.st; got = performance.now(); me = S.me[pid]; if (!me) { net.send({ pid, k: 'join', nick: n }); return; } if (first || !$('in').hidden) $('in').hidden = true; T = S.teams[me.team]; draw(); }); net.send({ pid, k: 'join', nick: n }); }
 setInterval(() => net?.send({ pid, k: 'ping' }), 1500);
