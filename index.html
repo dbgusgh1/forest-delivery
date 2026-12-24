@@ -1,0 +1,59 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>숲길 배달 대작전</title>
+<meta name="claude:search" content="교실 TV에 띄우는 3D 팀 대항 게임. 네 팀이 태엽 장난감 트럭을 몰고 거대한 숲길을 달려 체육용품을 숲속 체육관에 배달한다. 가상 학생으로 바로 구경하거나, 화면 속 폰 조종기로 길잡이·태엽·짐 담당을 해 볼 수 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{--ink:#fff8e6;--bark:#2a1b10;--moss:#5d7422;--sun:#ffc93d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#33301f;color:var(--ink);font-family:Jua,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:clamp(14px,1.15vw,22px);user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:fixed;inset:0;pointer-events:none}button,select,iframe,a{pointer-events:auto}
+button{font:inherit;color:var(--ink);background:var(--bark);border:0;border-radius:.5em;padding:.6em 1.1em;min-height:44px;cursor:pointer;box-shadow:0 .22em 0 #140c06;transition:transform .08s}
+button:hover{background:#3d2918}button:active{transform:translateY(.18em);box-shadow:0 .04em 0 #140c06}button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+button.go{background:#e2461f;box-shadow:0 .22em 0 #8b2509;font-size:1.7em;padding:.5em 1.3em}button.go:hover{background:#f25730}
+button.on{background:var(--sun);color:#3a2405;box-shadow:0 .22em 0 #9a6b05}
+/* 위: 팀 꼬리표 */
+#top{position:absolute;top:1.4vh;left:1.2vw;right:1.2vw;display:flex;gap:.8vw;align-items:flex-start}
+.tag{flex:1;height:5.2em;display:grid;grid-template-columns:4.1em 1fr auto;align-items:center;border-radius:.5em 1.7em .5em .5em;background:var(--t);box-shadow:0 .3em 0 var(--d);position:relative;overflow:hidden}
+.tag b{font-size:3.5em;line-height:1;text-align:center;font-weight:400}.tag .bx{font-size:2.5em;display:flex;align-items:center;gap:.22em;font-variant-numeric:tabular-nums;white-space:nowrap}.tag .bx svg{width:.95em;height:.95em}
+.tag .rk{font-size:1.7em;padding-right:.75em;min-width:3em;text-align:right}.tag .sh{position:absolute;left:0;bottom:0;height:.42em;background:#fff;opacity:.85;transition:width .3s}
+.tag.y{color:#3a2405}.tag.bump{animation:bump .35s}@keyframes bump{30%{transform:scale(1.07) rotate(-1.2deg)}}
+#clock{width:6.4em;height:5.2em;background:var(--bark);border-radius:.6em;display:grid;place-items:center;font-size:1em;box-shadow:0 .3em 0 #140c06;line-height:1}#clock b{font-size:3.4em;font-weight:400;font-variant-numeric:tabular-nums}#clock small{font-size:1em;opacity:.8;margin-top:-.6em}#clock.hot{background:#c32b14}
+/* 트럭 위 말풍선 */
+.lab{position:absolute;left:0;top:0;transform-origin:50% 100%;white-space:nowrap;font-size:1.5em;display:none;gap:.2em}.lab.show{display:flex}
+.lab i{font-style:normal;background:var(--bark);border-radius:.4em;padding:.18em .5em;min-width:2em;text-align:center}.lab i.m{background:var(--sun);color:#3a2405}.lab i.w{background:#e2461f}
+/* 가운데 알림 */
+#ban{position:absolute;left:0;right:0;top:19vh;text-align:center;font-size:5.4em;line-height:1.1;-webkit-text-stroke:.16em var(--bark);paint-order:stroke fill;opacity:0}#ban.in{animation:ban 1.5s both}@keyframes ban{0%{opacity:0;transform:scale(.6)}14%{opacity:1;transform:scale(1.08)}22%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-.3em)}}
+/* 아래: 길 막대 */
+#way{position:absolute;left:3vw;right:34vw;bottom:4.4vh;height:1em;background:var(--bark);border-radius:.5em}#way s{position:absolute;top:-.35em;width:.35em;height:1.7em;background:#d9b98a;border-radius:.2em;text-decoration:none}
+#way u{position:absolute;top:50%;width:2.1em;height:2.1em;margin:-1.05em;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:1.25em;border:.16em solid #fff8e6;transition:left .2s linear}#way em{position:absolute;right:-4.9em;top:50%;transform:translateY(-50%);font-style:normal}
+#ctl{position:absolute;right:1.2vw;bottom:2.4vh;display:flex;gap:.5em}
+/* 대기실 */
+#lobby h1{position:absolute;left:4vw;top:5vh;margin:0;font-size:5em;font-weight:400;line-height:1.02;-webkit-text-stroke:.14em var(--bark);paint-order:stroke fill}
+#room{position:absolute;right:4vw;top:4vh;background:var(--bark);border-radius:.8em;padding:.9em 1.5em;text-align:center;box-shadow:0 .3em 0 #140c06}#room b{display:block;font-size:3.6em;font-weight:400;letter-spacing:.08em;line-height:1.05;color:var(--sun);font-variant-numeric:tabular-nums}
+#set{position:absolute;left:0;right:0;bottom:0;padding:2.2vh 4vw;background:var(--moss);border-radius:1.6em 1.6em 0 0;display:flex;gap:2.2vw;align-items:center;flex-wrap:wrap}#set>div{display:flex;gap:.45em;align-items:center}#set span{margin-right:.3em}#set .go{margin-left:auto}
+.nm{position:absolute;transform:translate(-50%,0);font-size:1.5em;background:var(--t);border-radius:.4em;padding:.15em .7em;white-space:nowrap}.nm.y{color:#3a2405}
+/* 결과 */
+#res{position:absolute;inset:0}#res h2{position:absolute;left:0;right:0;top:4vh;margin:0;text-align:center;font-size:4.6em;font-weight:400;-webkit-text-stroke:.15em var(--bark);paint-order:stroke fill}
+#cards{position:absolute;left:4vw;right:4vw;bottom:15vh;display:flex;gap:1.4vw;align-items:flex-end}.card{flex:1;background:var(--t);border-radius:.8em .8em .5em .5em;box-shadow:0 .4em 0 var(--d);padding:1em 1.1em;min-width:0}.card.y{color:#3a2405}
+.card .h{display:flex;justify-content:space-between;align-items:baseline;font-size:2em;white-space:nowrap}.card .big{font-size:4.6em;line-height:1.05;font-variant-numeric:tabular-nums}.card .big small{font-size:.35em}.card p{margin:.15em 0 0;font-size:1.45em;line-height:1.35}.card .bs{display:flex;flex-wrap:wrap;gap:.2em;min-height:1.6em}.card .bs svg{width:1.35em;height:1.35em;animation:pop .3s both}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}}
+.card.win{padding-bottom:2.6em}.card.win .h::after{content:'';width:1.1em;height:1.1em;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff8e6' d='M6 3h12v2h4v3a5 5 0 0 1-5 5 6 6 0 0 1-4 3v3h4v2H7v-2h4v-3a6 6 0 0 1-4-3 5 5 0 0 1-5-5V5h4zm-2 4v1a3 3 0 0 0 2 3zm16 0h-2v4a3 3 0 0 0 2-3z'/%3E%3C/svg%3E")}
+#goal{position:absolute;left:4vw;right:4vw;bottom:3.4vh;height:4em;display:flex;align-items:center;gap:1.2em}#goal .bar{flex:1;height:2.2em;background:var(--bark);border-radius:.6em;overflow:hidden;position:relative}#goal .bar i{position:absolute;inset:0 auto 0 0;background:var(--sun);transition:width 1.4s cubic-bezier(.2,.9,.3,1)}#goal .bar span{position:absolute;inset:0;display:grid;place-items:center;font-size:1.25em;-webkit-text-stroke:.2em var(--bark);paint-order:stroke fill}
+#stop{position:absolute;inset:0;background:rgba(28,18,9,.62);display:grid;place-content:center;justify-items:center;gap:1.2em}#stop b{font-size:6em;font-weight:400}#stop div{display:flex;gap:.7em}
+#phone{position:absolute;right:1.2vw;top:50%;transform:translateY(-46%);width:min(300px,26vw);height:min(600px,66vh);border:.6em solid #1b120a;border-radius:2em;background:#1b120a;overflow:hidden}#phone iframe{width:100%;height:100%;border:0;border-radius:1.4em;display:block}
+#load{position:fixed;inset:0;background:var(--moss);display:grid;place-content:center;text-align:center;font-size:2em;z-index:9}#load b{font-size:2.4em;font-weight:400}#load i{display:block;height:.7em;background:var(--bark);border-radius:.4em;margin-top:1em;overflow:hidden}#load i::after{content:'';display:block;height:100%;width:var(--p,5%);background:var(--sun);transition:width .3s}
+body.many .lab{font-size:1.05em}body.many .tag{grid-template-columns:2.7em 1fr auto}body.many .tag b{font-size:2.8em}body.many .tag .bx{font-size:1.9em}body.many .tag .rk{font-size:1.35em;min-width:0;padding-right:.7em}body.many .nm{font-size:1.05em}
+@media(max-width:900px){html{font-size:12px}body{font-size:12px}.tag{height:4.2em;grid-template-columns:2.6em 1fr}.tag b{font-size:2.3em}.tag .bx{font-size:1.5em}.tag .rk{display:none}#clock{width:5em;height:4.2em}#clock b{font-size:2.2em}#lobby h1{font-size:3.6em}#set{gap:1em}#cards{gap:.6em}.card{padding:.6em}.card .big{font-size:2.6em}.card .h{font-size:1.2em}.card p{font-size:.95em}#phone{width:210px;height:420px}#way{left:4vw;right:5vw;bottom:11vh}#ban{font-size:3em}}
+@media(prefers-reduced-motion:reduce){.tag.bump,#ban.in{animation-duration:.01s}}
+</style></head><body>
+<canvas id="c"></canvas><div class="ui" id="ui">
+<div id="hud" hidden><div id="top"></div><div id="labs"></div><div id="way"></div></div><div id="ban"></div>
+<div id="lobby" hidden><h1>숲길 배달 대작전</h1><div id="room">방 번호<b id="rn"></b><span id="cnt"></span></div><div id="nms"></div>
+<div id="set"><div id="sT"><span>팀</span></div><div id="sR"><span>판 수</span></div><div id="sB"><span>가상 학생</span></div><div id="sE"><span>난이도</span></div><button class="go" id="start">출발!</button></div></div>
+<div id="res" hidden><h2 id="rh"></h2><div id="cards"></div><div id="goal"><span id="gt"></span><div class="bar"><i></i><span></span></div><button id="mix">팀 섞기</button><button class="go" id="next"></button></div></div>
+<div id="stop" hidden><b>잠깐 멈춤</b><div><button class="go" id="resume">이어서 하기</button><button id="skip">이번 판 끝내고 결과 보기</button><button id="reset">처음부터</button></div></div>
+<div id="phone" hidden><iframe title="학생 폰 조종기"></iframe></div>
+<div id="ctl"><button id="bP">폰 띄우기</button><button id="bQ"></button><button id="bS">소리 끄기</button><button id="bH" hidden>멈춤</button></div>
+</div><div id="load"><b>숲길 배달 대작전</b><span id="lt">숲을 심는 중이에요</span><i></i></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module" src="./tv.js"></script></body></html>

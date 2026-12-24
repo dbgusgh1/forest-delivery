@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>숲길 배달 조종기</title><meta name="claude:search" content="숲길 배달 대작전의 학생 폰 조종기. 길잡이, 태엽, 짐 담당 버튼을 누른다.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><link rel="icon" href="data:,"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{--t:#5d7422;--d:#33420f;--ink:#fff8e6;background:var(--t);color:var(--ink);font-family:Jua,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;display:flex;flex-direction:column;padding:12px 14px 16px;transition:background .3s}body.y{--ink:#3a2405}
+button,input{font:inherit}#top{display:flex;justify-content:space-between;font-size:20px;min-height:28px}#role{font-size:clamp(30px,10vw,42px);line-height:1.1;margin:6px 0 2px}#say{font-size:clamp(18px,5.4vw,22px);line-height:1.35;min-height:2.7em;margin:0;word-break:keep-all}
+#clue{background:#fff8e6;color:#3a2405;border-radius:14px;padding:10px 14px;margin:6px 0 0;font-size:clamp(20px,6.4vw,27px);line-height:1.25;text-align:center;min-height:2.3em;display:grid;place-items:center;word-break:keep-all}
+#pad{flex:1;display:flex;gap:10px;margin-top:12px;min-height:0}
+.b{flex:1;border:0;border-radius:22px;background:#2a1b10;color:#fff8e6;font-size:clamp(20px,6.5vw,28px);box-shadow:0 8px 0 #140c06;touch-action:none;display:grid;place-content:center;justify-items:center;gap:6px;padding:0;position:relative;transition:transform .05s;min-width:0}.b svg{width:clamp(44px,15vw,66px);height:clamp(44px,15vw,66px)}.b small{font-size:18px;min-height:22px;opacity:.9}
+.b.dn{transform:translateY(6px) scale(.98);box-shadow:0 2px 0 #140c06;background:#ffc93d;color:#3a2405}.b.sel{background:#ffc93d;color:#3a2405;box-shadow:0 8px 0 #9a6b05}.b:disabled{opacity:.4}
+.b i{position:absolute;left:0;bottom:0;height:10px;background:#ffc93d;width:0;border-radius:0 0 0 22px}
+#beat{flex:1;position:relative;display:grid;place-items:center;border:0;background:none;padding:0;color:inherit;touch-action:none}#beat canvas{width:100%;height:100%;position:absolute;inset:0}
+#jump{position:fixed;inset:0;border:0;background:#ffc93d;color:#3a2405;font-size:min(34vw,170px);z-index:5;touch-action:none;line-height:1}#jump small{display:block;font-size:26px;margin-top:10px}#jump.dn{background:#fff8e6}
+#in{position:fixed;inset:0;background:#5d7422;color:#fff8e6;padding:7vh 24px;display:flex;flex-direction:column;gap:14px;z-index:7}#in h1{font-weight:400;font-size:min(13vw,56px);line-height:1.05;margin:0 0 8px}#in label{font-size:19px}#in input{width:100%;height:58px;border:0;border-radius:14px;background:#fff8e6;color:#2a1b10;font-size:28px;text-align:center;margin-top:6px;user-select:text;-webkit-user-select:text;touch-action:auto}#in button{height:64px;border:0;border-radius:16px;background:#e2461f;color:#fff8e6;font-size:28px;box-shadow:0 7px 0 #8b2509;margin-top:6px}#in p{margin:0;font-size:17px;line-height:1.45;word-break:keep-all}
+#wait{position:fixed;inset:0;background:var(--t);z-index:4;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:24px}#wait b{font-weight:400;font-size:min(40vw,170px);line-height:.95}#wait span{font-size:26px;line-height:1.35;word-break:keep-all}
+#off{position:fixed;left:14px;right:14px;top:12px;background:#c32b14;color:#fff8e6;border-radius:12px;padding:10px;text-align:center;z-index:9}
+@media(max-height:520px){#say{min-height:1.4em}#role{font-size:26px}#clue{min-height:1.6em;font-size:20px;padding:6px}.b svg{width:40px;height:40px}}
+</style></head><body>
+<div id="top"><span id="tm"></span><span id="bx"></span></div><div id="role"></div><p id="say"></p><div id="clue" hidden></div><div id="pad"></div><button id="jump" hidden></button>
+<div id="wait" hidden><b></b><span></span></div><div id="off" hidden>다시 연결하는 중이에요</div>
+<form id="in"><h1>숲길 배달<br>대작전</h1><label>방 번호<input id="rm" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="TV에 있어요"></label><label>번호나 별명<input id="nk" maxlength="6" autocomplete="off" placeholder="예: 12번"></label><p>진짜 이름은 쓰지 마세요. 폰은 책상 위에 두고 하세요.</p><button>들어가기</button><p id="er" role="status"></p></form>
+<script type="module" src="./phone.js"></script></body></html>
